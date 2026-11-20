@@ -603,8 +603,8 @@ route.get(["/course/:id", "/course/:id/user/:userId"], async (req, res) => {
           paid: true
         }
       })
-      const updatedChapters = []
-      await Promise.all(
+      // Promise.all returns results in input order, so the sorted (admin-created) order is kept.
+      const updatedChapters = await Promise.all(
         chapters?.sort((a,b)=>a.id-b.id)?.map(async (chapter) => {
           const chapterPayments = coursePayments?.length > 0 ? [] : await Payment.findAll({where: {
             chapter_id: chapter?.id,
@@ -619,7 +619,7 @@ route.get(["/course/:id", "/course/:id/user/:userId"], async (req, res) => {
             chapter_price_usd: (coursesAreFree() ? 0 : chapter?.price / usdToBirr).toFixed(2),
             usdToBirr: usdToBirr
           };
-          updatedChapters.push(updatedChapter);
+          return updatedChapter;
         }),
       )
 

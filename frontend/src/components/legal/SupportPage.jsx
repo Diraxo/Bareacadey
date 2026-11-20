@@ -20,7 +20,7 @@ const SupportPage = () => (
       'Video will not play: check your connection, close and reopen the app, and try another lesson. Tell us the course and lesson name.',
       'Download problems: keep the app open while downloading, make sure you have free storage, and retry on a stable connection.',
       'Document will not open: check your connection and retry; tell us which document.',
-      'Report abusive content or a user: send us the course name and a description or screenshot.',
+      'Report abusive content or a user: in the app, tap the flag icon on a review to report it or block its author. You can also send us the course name and a description or screenshot.',
     ]} />
 
     <H2>Delete your account</H2>

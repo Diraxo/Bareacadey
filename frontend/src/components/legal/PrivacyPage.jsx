@@ -6,7 +6,7 @@ const PrivacyPage = () => (
   <LegalLayout title="Privacy Policy">
     <P>
       This policy explains what personal information {LEGAL.brand} (the website {LEGAL.site} and the {LEGAL.brand} mobile app) collects,
-      why, and the choices you have. The service is operated by <Fact value={LEGAL.legalName} label="legal name of the operator" />.
+      why, and the choices you have. The service is operated by {LEGAL.legalName}.
     </P>
 
     <H2>1. Information we collect</H2>
@@ -17,6 +17,7 @@ const PrivacyPage = () => (
       'Sign-in and session information: login sessions (including a short description of the browser or device), and timestamps used to keep you signed in and to sign you out.',
       'Device registration: an identifier derived from your device is stored so that an account can be limited to registered devices.',
       'Learning activity: the courses you open, ratings and reviews you write, and quiz results.',
+      'Reports: if you report a review, we receive the review, who wrote it and your name so that we can act on it.',
       'Messages you send through in-app chat, and files attached to them.',
       'Messages you send through the contact form on the website (name, email, phone and message).',
       'Course downloads for offline viewing are saved on your own device. Which items you download is not used for advertising.',
@@ -41,18 +42,18 @@ const PrivacyPage = () => (
 
     <H2>4. Who receives information</H2>
     <UL items={[
-      'Hosting and infrastructure: our servers are operated by a hosting provider on our behalf. Provider name and location: [to be confirmed by the owner].',
-      'Email delivery: password-reset codes and notifications are sent through an email service. Provider: [to be confirmed by the owner].',
+      'Hosting and infrastructure: our servers are operated by a third-party hosting provider on our behalf.',
+      'Email delivery: password-reset codes and notifications are sent through a third-party email delivery service.',
       'WhatsApp: if you contact support through WhatsApp, your message, phone number and any details you include are handled by WhatsApp under its own policy.',
       'Google: if you open a PDF/document inside the app, it may be displayed through Google’s document viewer, which receives the document address. Google may also be used for sign-in on the website, where offered.',
-      'Payment processing: the service contains payment code for a payment provider (Chapa). If courses are free, no payment details are collected. [Owner to confirm whether any paid features are active.]',
-      'Other users: your ratings and reviews and your chat messages are visible to the people they are addressed to, and, for reviews, may be shown with your name to other students. [Owner to confirm exact visibility.]',
+      'Payments: every course is free. The app does not sell anything and collects no payment or card details.',
+      'Other users: your ratings and reviews are shown with your name and profile picture to other students, who can report them. Chat messages are visible only to the people they are addressed to.',
       'We may disclose information when required by law.',
     ]} />
 
     <H2>5. Retention and deletion</H2>
     <P>We keep account information while your account exists. You can delete your account inside the app (Profile → Delete account) or on the website (profile page), or by contacting support.</P>
-    <P>When you delete your account: your profile details are erased or replaced with anonymous values, your photo, registered devices, ratings and reviews, chat messages and notifications are deleted, all your login sessions are ended, and the account can no longer be used. Payment records, if any, and an administrative activity log are kept in anonymised form because they may be needed for accounting, security and legal reasons; retention period: <Fact value="" label="retention period" />. Deletion of the copy stored on your own device is done by removing the app.</P>
+    <P>When you delete your account: your profile details are erased or replaced with anonymous values, your photo, registered devices, ratings and reviews, chat messages and notifications are deleted, all your login sessions are ended, and the account can no longer be used. Payment records, if any, and an administrative activity log are kept in anonymised form because they may be needed for accounting, security and legal reasons; they are kept only for as long as needed for those purposes. Deletion of the copy stored on your own device is done by removing the app.</P>
 
     <H2>6. Security</H2>
     <P>Connections to our website and API use HTTPS. Passwords are hashed. Access to administrative functions is restricted by role. No system is perfectly secure, so we cannot guarantee absolute security.</P>
@@ -61,7 +62,7 @@ const PrivacyPage = () => (
     <P>You can view and update your profile in the app, remove your profile picture, remove saved sign-in details, and delete your account. You can also contact us to ask about, correct or delete information. Additional rights may apply depending on where you live.</P>
 
     <H2>8. Children</H2>
-    <P>The intended age range of the service is <Fact value="" label="intended audience / age range" />. Do not register if you are below the minimum age. Contact us if you believe a child has registered without permission and we will delete the account.</P>
+    <P>The service is intended for students aged 13 and over. If you are under the age of majority where you live, use it only with the permission of a parent or guardian. Do not register if you are younger than 13. Contact us if you believe a child has registered without permission and we will delete the account.</P>
 
     <H2>9. Changes</H2>
     <P>We will post any changes on this page and update the effective date above.</P>
@@ -69,7 +70,7 @@ const PrivacyPage = () => (
     <H2>10. Contact</H2>
     <P>
       Email: <a href={`mailto:${LEGAL.supportEmail}`} style={{ color: '#1ea966' }}>{LEGAL.supportEmail}</a><br />
-      Address: <Fact value={LEGAL.address} label="postal address" />
+      WhatsApp: <a href={`https://wa.me/${LEGAL.whatsappNumber}`} style={{ color: '#1ea966' }}>+{LEGAL.whatsappNumber}</a>
     </P>
   </LegalLayout>
 );
