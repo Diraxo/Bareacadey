@@ -18,7 +18,9 @@ import 'react-datepicker/dist/react-datepicker.css'
 import {AiOutlineSetting, AiOutlineUnorderedList, AiOutlineCloudUpload} from 'react-icons/ai'
 import {MdOutlineColorLens, MdOutlineEmail, MdOutlinePersonOutline, MdLockOutline} from 'react-icons/md'
 import {BsCreditCard} from 'react-icons/bs';
+import {FaWhatsapp} from 'react-icons/fa'
 import Currency from './tabs/Currency'
+import SupportGroup from './tabs/SupportGroup'
 import { useSelector } from 'react-redux'
 
 const Tab = styled(MuiTab)(({ theme }) => ({
@@ -95,7 +97,16 @@ const Settings = () => {
               </Box>
             }
           />}
-         
+          <Tab
+            value='support'
+            label={
+              <Box sx={{ display: 'flex', alignItems: 'center' }}>
+                <FaWhatsapp />
+                <TabName>WhatsApp Group</TabName>
+              </Box>
+            }
+          />
+
           {/* <Tab
             value='theme'
             label={
@@ -159,7 +170,10 @@ const Settings = () => {
         <TabPanel sx={{p: 0}} value='currency'>
           <Currency />
         </TabPanel>
-        
+        <TabPanel sx={{p: 0}} value='support'>
+          <SupportGroup />
+        </TabPanel>
+
       </TabContext>
     </Card>
   )

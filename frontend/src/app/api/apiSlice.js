@@ -128,7 +128,8 @@ export const apiSlice = createApi({
         "Quizzes",
         "QuizCategories",
         "Instructors",
-        "InstructorRequests"
+        "InstructorRequests",
+        "Announcements"
     ],
     endpoints: builder => ({})
 })

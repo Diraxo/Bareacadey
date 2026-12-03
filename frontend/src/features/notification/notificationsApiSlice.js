@@ -44,3 +44,23 @@ export const {
     useUpdateNotificationMutation,
     useSubscribeToNotificationsMutation
 } = notificationsApiSlice
+
+/* Push notifications about a course (backend/controllers/AnnouncementController.js). */
+export const announcementsApiSlice = apiSlice.injectEndpoints({
+    endpoints: builder => ({
+        getAnnouncements: builder.query({
+            query: () => '/api/announcements',
+            providesTags: ['Announcements'],
+        }),
+        deleteAnnouncement: builder.mutation({
+            query: (id) => ({ url: `/api/announcements/${id}`, method: 'DELETE' }),
+            invalidatesTags: ['Announcements'],
+        }),
+        sendAnnouncement: builder.mutation({
+            query: (body) => ({ url: '/api/announcements', method: 'POST', body }),
+            invalidatesTags: ['Announcements'],
+        }),
+    })
+})
+
+export const { useGetAnnouncementsQuery, useSendAnnouncementMutation, useDeleteAnnouncementMutation } = announcementsApiSlice

@@ -51,6 +51,7 @@ const PrivacyPage = React.lazy(() => import('./components/legal/PrivacyPage'));
 const TermsPage = React.lazy(() => import('./components/legal/TermsPage'));
 const SupportPage = React.lazy(() => import('./components/legal/SupportPage'));
 const Instructors = React.lazy(() => import('./components/admin/Instructors/Instructors'));
+const Notifications = React.lazy(() => import('./components/admin/Notifications/Notifications'));
 
 // Socket connection
 // The server rejects unauthenticated sockets. The access token is read at (re)connect time, and the connection is
@@ -115,6 +116,7 @@ const routes = [
               { path: "courses", element: <Suspense fallback={<Loader />}><CoursesTab /></Suspense> },
               { path: "quizzes", element: <Suspense fallback={<Loader />}><Quizzes /></Suspense> },
               { path: "instructors", element: <Suspense fallback={<Loader />}><Instructors /></Suspense> },
+              { path: "notifications", element: <Suspense fallback={<Loader />}><Notifications /></Suspense> },
               { path: "contact-us", element: <Suspense fallback={<Loader />}><Contacts /></Suspense> },
               { path: "landing_page_customization", element: <Suspense fallback={<Loader />}><LandingPageItemsTab /></Suspense> },
               { path: "chat", element: <Suspense fallback={<Loader />}><Chat socket={socket} /></Suspense> },

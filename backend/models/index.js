@@ -11,6 +11,8 @@ const Device = require('./Device')
 const UserUpload = require('./UserUpload')
 const Activity = require('./Activity')
 const Notification = require('./Notification')
+const PushToken = require('./PushToken')
+const Announcement = require('./Announcement')
 const CustomField = require('./CustomField')
 const Config = require('./Config')
 const Chat = require('./Chat')
@@ -436,4 +438,4 @@ CourseInstructor.belongsTo(User, { foreignKey: 'assigned_by', as: 'assigner', co
 const { UploadBatch, UploadBatchFile } = require('./UploadBatch')
 const RefreshSession = require('./RefreshSession')
 
-module.exports = { RefreshSession, UploadBatch, UploadBatchFile, InstructorRequest, CourseInstructor, Course, Chapter, Payment, UserRating, CorouselItem, Category, Trending, QuizCategory, QuizTitle, Quiz, QuizQuestion, QuizAnswer, User, Permission, Role, RolePermission, UserPermission, PermissionCategory, Device, UserUpload, Activity, Notification, CustomField, Config, Chat, ChatUpload, EmployeeCategory, EmployeePosition, Department, LandingPageContent, Service, Faq, Contact, MyTask }
+module.exports = { RefreshSession, UploadBatch, UploadBatchFile, InstructorRequest, CourseInstructor, Course, Chapter, Payment, UserRating, CorouselItem, Category, Trending, QuizCategory, QuizTitle, Quiz, QuizQuestion, QuizAnswer, User, Permission, Role, RolePermission, UserPermission, PermissionCategory, Device, UserUpload, Activity, Notification, PushToken, Announcement, CustomField, Config, Chat, ChatUpload, EmployeeCategory, EmployeePosition, Department, LandingPageContent, Service, Faq, Contact, MyTask }

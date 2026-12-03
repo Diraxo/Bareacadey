@@ -17,6 +17,10 @@ module.exports = Object.freeze({
   notification_createRoles: ["Edit Users"],
   notification_saveRoles: ["Edit Users"],
 
+  //announcements (course push notifications): any signed-in user registers a phone and reads the list; sending is an admin action
+  announcement_readRoles: ["Public Access"],
+  announcement_sendRoles: ["Edit Users"],
+
   //EmployeeCategory Permissions
   employeecategory_findAllRoles: [
     "Manage Employee Categories",

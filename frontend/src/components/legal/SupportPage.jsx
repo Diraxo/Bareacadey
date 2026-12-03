@@ -1,10 +1,13 @@
 import React from 'react';
 import LegalLayout, { H2, P, UL } from './LegalLayout';
 import { LEGAL } from './legalConfig';
+import { useGetSupportGroupQuery } from '../../features/auth/publicApiSlice';
 
 const link = { color: '#1ea966', textDecoration: 'underline' };
 
-const SupportPage = () => (
+const SupportPage = () => {
+  const { data: group } = useGetSupportGroupQuery();
+  return (
   <LegalLayout title="Support">
     <P>Need help with {LEGAL.brand}? Contact us and include your registered phone number or email, your device model, and a short description or screenshot of the problem. Never send your password.</P>
 
@@ -13,6 +16,12 @@ const SupportPage = () => (
       <>Email: <a style={link} href={`mailto:${LEGAL.supportEmail}`}>{LEGAL.supportEmail}</a></>,
       <>WhatsApp: <a style={link} href={`https://wa.me/${LEGAL.whatsappNumber}`} target="_blank" rel="noopener noreferrer">+{LEGAL.whatsappNumber}</a></>,
     ]} />
+
+    {group?.link ? (
+      <a href={group.link} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', margin: '12px 0', padding: '12px 22px', borderRadius: 12, background: '#25D366', color: '#fff', fontWeight: 700, textDecoration: 'none' }}>
+        Join our WhatsApp student group
+      </a>
+    ) : null}
 
     <H2>Common problems</H2>
     <UL items={[
@@ -26,6 +35,7 @@ const SupportPage = () => (
     <H2>Delete your account</H2>
     <P>In the app, open Profile and choose “Delete account”, then confirm with your password. On the website, use your profile page. If you cannot sign in, email us from the address registered on the account and ask for deletion. See the Privacy Policy for what is deleted and what is kept.</P>
   </LegalLayout>
-);
+  );
+};
 
 export default SupportPage;

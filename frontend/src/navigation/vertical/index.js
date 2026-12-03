@@ -1,7 +1,7 @@
 // ** Icon imports
 import {HiOutlineMail, HiOutlineLogout} from 'react-icons/hi';
 import {BiChat, BiCategory, BiSolidVideos} from 'react-icons/bi';
-import {IoHomeOutline, IoCallOutline, IoSettingsOutline} from 'react-icons/io5'
+import {IoHomeOutline, IoCallOutline, IoSettingsOutline, IoNotificationsOutline} from 'react-icons/io5'
 import { MdOutlinePeople, MdHistory, MdEventAvailable, MdOutlineEditNote} from 'react-icons/md';
 import {RiDragDropLine} from 'react-icons/ri';
 import {FaRegUser, FaUserGraduate} from 'react-icons/fa6';
@@ -75,7 +75,7 @@ const navigation = () => {
     },
     {
       sectionTitle: 'Communication',
-      permissions: [...permissions?.common?.email??[], ...permissions?.common?.chat??[], ...permissions?.common?.contactUs??[]]
+      permissions: [...permissions?.common?.email??[], ...permissions?.common?.chat??[], ...permissions?.common?.contactUs??[], ...permissions?.user?.edit??[]]
     },
     // {
     //   title: 'Email',
@@ -90,6 +90,13 @@ const navigation = () => {
       path: '/admin/main/chat',
       openInNewTab: false,
       permissions: [...permissions?.common?.chat??[]]
+    },
+    {
+      title: 'Notifications',
+      icon: IoNotificationsOutline,
+      path: '/admin/main/notifications',
+      openInNewTab: false,
+      permissions: [...permissions?.user?.edit??[]]
     },
     {
       title: 'Contact Us',

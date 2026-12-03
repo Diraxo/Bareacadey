@@ -55,6 +55,22 @@ export const publicApiSlice = apiSlice.injectEndpoints({
             }),
             invalidatesTags: ["Currencies"]
         }),
+        getSupportGroup: builder.query({
+            query: () => `/api/public/support-group`,
+            providesTags: ["SupportGroup"]
+        }),
+        updateSupportGroup: builder.mutation({
+            query: (data) => ({
+                url: "/api/public/support-group",
+                method: "POST",
+                body: data,
+            }),
+            invalidatesTags: ["SupportGroup"]
+        }),
+        getSupportGroupHistory: builder.query({
+            query: () => `/api/public/support-group/history`,
+            providesTags: ["SupportGroup"]
+        }),
     })
 })
 
@@ -70,5 +86,8 @@ export const {
     useGetPublicTrendingsQuery,
     useGetPublicCategoriesQuery,
     useGetCurrencyQuery,
-    useUpdateCurrencyMutation
+    useUpdateCurrencyMutation,
+    useGetSupportGroupQuery,
+    useUpdateSupportGroupMutation,
+    useGetSupportGroupHistoryQuery
 } = publicApiSlice

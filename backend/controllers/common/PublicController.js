@@ -927,4 +927,79 @@ route.post("/update-currency", verifyJwt, async (req, res) => {
   }
 })
 
+/* WhatsApp student group invite link, kept in the "settings" config row (id 4) so the owner can swap it from the
+ * admin panel the moment a group is full. Public read; only an admin may change it. */
+const WA_GROUP_RE = /^https:\/\/chat\.whatsapp\.com\/[A-Za-z0-9_-]{10,40}$/
+
+/* WhatsApp often appends tracking text (?s=cl&p=a&iam=2) when a link is copied. Accept it, but only ever store the clean link. */
+const cleanInvite = (value) => {
+  const m = String(value || "").trim().match(/^https:\/\/chat\.whatsapp\.com\/([A-Za-z0-9_-]{10,40})(?:[?#].*)?$/)
+  return m ? `https://chat.whatsapp.com/${m[1]}` : null
+}
+
+route.get("/support-group", async (req, res) => {
+  try {
+    const config = await Config.findOne({where: {id: 4}})
+    let link = ''
+    try { link = JSON.parse(config?.config || '{}').whatsappGroupLink || '' } catch (e) { link = '' }
+    return res.json({link: WA_GROUP_RE.test(link) ? link : ''})
+  } catch(e) {
+    return res.status(500).json({error: true, message: "Something went wrong"})
+  }
+})
+
+/* Every link the admin has saved, newest first (max 20). Kept in its own Config row so GET /api/system_config, which
+ * shows the "settings" row to everyone, never exposes it. Created on first save; no migration needed. */
+const WA_HISTORY_TYPE = "whatsapp_group_history"
+const isGroupAdmin = (req) => req.user?.id == 1 || (req.user?.permissions || []).includes("Edit Users")
+const readHistory = (row) => {
+  try {
+    const list = JSON.parse(row?.config || "[]")
+    return Array.isArray(list) ? list.filter(h => h && WA_GROUP_RE.test(h.link)) : []
+  } catch (e) { return [] }
+}
+
+route.get("/support-group/history", verifyJwt, async (req, res) => {
+  try {
+    if(!isGroupAdmin(req)) return res.status(403).json({error: true, message: "You are not authorized"})
+    const row = await Config.findOne({where: {type: WA_HISTORY_TYPE}})
+    return res.json({history: readHistory(row)})
+  } catch(e) {
+    return res.status(500).json({error: true, message: "Something went wrong"})
+  }
+})
+
+route.post("/support-group", verifyJwt, async (req, res) => {
+  try {
+    if(!isGroupAdmin(req)) return res.status(403).json({error: true, message: "You are not authorized"})
+    const rawLink = String(req.body?.link || "").trim()
+    const link = rawLink ? cleanInvite(rawLink) : ""
+    const name = String(req.body?.name || "").trim().replace(/\s+/g, " ").slice(0, 60)
+    if(rawLink && !link) {
+      return res.status(400).json({error: true, message: "Enter a WhatsApp group invite link like https://chat.whatsapp.com/XXXXXXXXXX"})
+    }
+    if(link && !name) {
+      return res.status(400).json({error: true, message: "Give this group a name so you can recognise it later, for example \"Group 2 - January students\""})
+    }
+    const config = await Config.findOne({where: {id: 4}})
+    if(!config) return res.json({error: true, message: "Config not found"})
+    const jsonObject = JSON.parse(config.config || "{}")
+    jsonObject.whatsappGroupLink = link
+    config.config = JSON.stringify(jsonObject)
+    await config.save()
+
+    if(link) {
+      let row = await Config.findOne({where: {type: WA_HISTORY_TYPE}})
+      if(!row) row = await Config.create({type: WA_HISTORY_TYPE, config: "[]"})
+      const history = readHistory(row).filter(h => h.link !== link)
+      history.unshift({link, name, savedAt: new Date().toISOString(), savedBy: req.user?.id || null})
+      row.config = JSON.stringify(history.slice(0, 20))
+      await row.save()
+    }
+    return res.json({message: "Successfully Updated"})
+  } catch(e) {
+    return res.status(500).json({error: true, message: "Something went wrong"})
+  }
+})
+
 module.exports = route

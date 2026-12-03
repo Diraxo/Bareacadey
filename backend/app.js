@@ -137,6 +137,7 @@ const createApp = () => {
   app.use('/api/roles', require('./controllers/RoleController'))
   app.use('/api/activities', require('./controllers/ActivityController'))
   app.use('/api/notifications', require('./controllers/NotificationController'))
+  app.use('/api/announcements', require('./controllers/AnnouncementController'))
   app.use('/api/system_config', require('./controllers/common/SystemConfigController'))
   app.use('/api/chats', require('./controllers/ChatController'))
   app.use('/api/chatuploads', require('./controllers/ChatUploadController'))
